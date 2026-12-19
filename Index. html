@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GridGuard</title>
+</head>
+<body>
+<h1>Welcome to GridGuard</h1>
+<h2>Smart Electricity Analyzer</h2>
+
+<p>Enter your electricity consumption:</p>
+
+<input type="number" id="units" placeholder="Enter units">
+
+<button onclick="calculateBill()">Calculate Bill</button>
+
+<h3 id="result"></h3>
+
+<script>
+function calculateBill() {
+  let units = Number(document.getElementById("units").value);
+
+  if (units <= 0 || !Number.isFinite(units)) {
+    document.getElementById("result").innerText =
+      "Please enter valid units";
+    return;
+  }
+
+  let bill = units * 6;
+
+  document.getElementById("result").innerText =
+    "Estimated Bill: Rs. " + bill.toFixed(2);
+}
+</script>
+</body>
+</html>
